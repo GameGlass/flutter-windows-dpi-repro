@@ -1,0 +1,16 @@
+diff --git a/windows/runner/win32_window.cpp b/windows/runner/win32_window.cpp
+index 0f39f8e..cce8f72 100644
+--- a/windows/runner/win32_window.cpp
++++ b/windows/runner/win32_window.cpp
+@@ -202,6 +202,11 @@ Win32Window::MessageHandler(HWND hwnd,
+       SetWindowPos(hwnd, nullptr, newRectSize->left, newRectSize->top, newWidth,
+                    newHeight, SWP_NOZORDER | SWP_NOACTIVATE);
+ 
++      if (child_content_ != nullptr) {
++        RECT rect = GetClientArea();
++        SendMessage(child_content_, WM_SIZE, SIZE_RESTORED,
++                    MAKELPARAM(rect.right - rect.left, rect.bottom - rect.top));
++      }
+       return 0;
+     }
+     case WM_SIZE: {
